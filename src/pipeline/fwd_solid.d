@@ -9,8 +9,8 @@ GraphicsContext create_pipeline_fwd_solid(
 	ref GraphicsPipeline solid_pipeline
 )
 {
-	scope GpuVertexShader vertex_shader;
-	scope GpuFragmentShader fragment_shader;
+	GpuVertexShader vertex_shader;
+	GpuFragmentShader fragment_shader;
 	gc.create(solid_pipeline, vertex_shader, fragment_shader);
 	vertex_shader.create(
 		ShaderFile("fwd_solid.vert", gc.get_shader_format()),
@@ -21,7 +21,7 @@ GraphicsContext create_pipeline_fwd_solid(
 		GpuShaderArguments(0, 2, 0, 0),
 	);
 	// Defer Pipeline
-	scope GraphicsPipelineCreateInfo solid_pipeline_info;
+	GraphicsPipelineCreateInfo solid_pipeline_info;
 	solid_pipeline_info.vertex_shader = vertex_shader;
 	solid_pipeline_info.fragment_shader = fragment_shader;
 	with (solid_pipeline_info)

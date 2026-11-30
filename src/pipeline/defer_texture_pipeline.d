@@ -9,8 +9,8 @@ GraphicsContext create_pipeline_defer_texture(
 	ref GraphicsPipeline defer_pipeline
 )
 {
-	scope GpuVertexShader vertex_shader;
-	scope GpuFragmentShader fragment_shader;
+	GpuVertexShader vertex_shader;
+	GpuFragmentShader fragment_shader;
 	graphics_context.create(defer_pipeline, vertex_shader, fragment_shader);
 	vertex_shader.create(
 		ShaderFile("defer_texture.vert", graphics_context.get_shader_format()),
@@ -21,7 +21,7 @@ GraphicsContext create_pipeline_defer_texture(
 		GpuShaderArguments(1, 2, 0, 0),
 	);
 	// Defer Pipeline
-	scope GraphicsPipelineCreateInfo defer_pipeline_info;
+	GraphicsPipelineCreateInfo defer_pipeline_info;
 	defer_pipeline_info.vertex_shader = vertex_shader;
 	defer_pipeline_info.fragment_shader = fragment_shader;
 	with (defer_pipeline_info)

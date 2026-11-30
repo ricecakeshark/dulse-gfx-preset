@@ -1,4 +1,4 @@
-module dulse_preset.uniform.phong;
+module dulse_preset.uniform.light;
 
 import dulse.math;
 
@@ -14,7 +14,7 @@ struct UniformLight
 
 	this(LightPoint[] list...)
 	{
-		this.list = list;
+		this.list = list.dup;
 		this.count = cast(uint) list.length;
 		return;
 	}
