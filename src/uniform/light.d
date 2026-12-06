@@ -1,4 +1,4 @@
-module dulse_preset.uniform.light;
+module dulse_gfx_preset.uniform.light;
 
 import dulse.math;
 

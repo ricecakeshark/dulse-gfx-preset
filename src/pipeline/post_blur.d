@@ -1,4 +1,4 @@
-module dulse_preset.pipeline.post_blur;
+module dulse_gfx_preset.pipeline.post_blur;
 
 import dulse_sdl;
 import dulse_gfx;

@@ -1,4 +1,4 @@
-module dulse_preset.uniform.defer_texture;
+module dulse_gfx_preset.uniform.defer_texture;
 
 import dulse.math;
 

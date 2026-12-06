@@ -1,6 +1,6 @@
-module dulse_preset.pipeline.defer_texture_pipeline;
+module dulse_gfx_preset.pipeline.defer_texture_pipeline;
 
-import dulse_preset.texture;
+import dulse_gfx_preset.texture;
 import dulse_sdl;
 import dulse_gfx;
 

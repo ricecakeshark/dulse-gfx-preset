@@ -1,8 +1,8 @@
-module dulse_preset.pipeline.fwd_solid;
+module dulse_gfx_preset.pipeline.fwd_solid;
 
 import dulse_sdl;
 import dulse_gfx;
-import dulse_preset.texture;
+import dulse_gfx_preset.texture;
 
 GraphicsContext create_pipeline_fwd_solid(
 	ref GraphicsContext gc,

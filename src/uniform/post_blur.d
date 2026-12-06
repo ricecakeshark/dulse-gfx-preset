@@ -1,4 +1,4 @@
-module dulse_preset.uniform.post_blur;
+module dulse_gfx_preset.uniform.post_blur;
 
 import dulse;
 

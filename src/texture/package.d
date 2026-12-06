@@ -1,3 +1,3 @@
-module dulse_preset.texture;
+module dulse_gfx_preset.texture;
 
-public import dulse_preset.texture.preset_texture;
+public import dulse_gfx_preset.texture.preset_texture;

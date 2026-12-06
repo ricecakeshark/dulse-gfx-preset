@@ -1,8 +1,8 @@
-module dulse_preset.pipeline.defer_solid_pipeline;
+module dulse_gfx_preset.pipeline.defer_solid_pipeline;
 
 import dulse_sdl;
 import dulse_gfx;
-import dulse_preset.texture;
+import dulse_gfx_preset.texture;
 
 GraphicsContext create_pipeline_defer_solid(
 	ref GraphicsContext graphics_context,

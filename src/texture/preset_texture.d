@@ -1,4 +1,4 @@
-module dulse_preset.texture.preset_texture;
+module dulse_gfx_preset.texture.preset_texture;
 
 import dulse_gfx.graphics.desc;
 import dulse_gfx.graphics.graphics_context;

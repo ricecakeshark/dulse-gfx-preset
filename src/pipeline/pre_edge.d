@@ -1,4 +1,4 @@
-module dulse_preset.pipeline.pre_edge;
+module dulse_gfx_preset.pipeline.pre_edge;
 
 import dulse_sdl;
 import dulse_gfx;

@@ -1,4 +1,4 @@
-module dulse_preset.uniform.compose;
+module dulse_gfx_preset.uniform.compose;
 
 struct UniformComposeConfig
 {

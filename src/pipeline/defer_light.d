@@ -1,4 +1,4 @@
-module dulse_preset.pipeline.defer_light;
+module dulse_gfx_preset.pipeline.defer_light;
 
 import dulse_sdl;
 import dulse_gfx;

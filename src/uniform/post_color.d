@@ -1,4 +1,4 @@
-module dulse_preset.uniform.post_color;
+module dulse_gfx_preset.uniform.post_color;
 
 struct UniformColor
 {

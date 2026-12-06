@@ -1,4 +1,4 @@
-module dulse_preset.uniform.post_edge;
+module dulse_gfx_preset.uniform.post_edge;
 
 import dulse.math;
 
