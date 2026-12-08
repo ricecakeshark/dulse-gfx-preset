@@ -11,11 +11,21 @@ layout(set = 1, binding = 0, rgba8) uniform writeonly image2D edge_image;
 
 bool is_edge_entity(const in ivec2 screen_pos);
 float strength_normal(const in ivec2 screen_pos);
-bool is_edge_normal(const in float total_diff);
 float slope_depth(const in ivec2 screen_pos);
-bool is_edge_depth(const in float slope);
 bool is_valid_normal(const in vec3 normal);
 bool is_in_texture(const in ivec2 normal);
+
+const ivec2 offsets[9] = ivec2[](
+	ivec2(-1, -1),ivec2(0, -1),ivec2(+1, -1),
+	ivec2(-1, 0),ivec2(0, 0),ivec2(+1, 0),
+	ivec2(-1, +1),ivec2(0, +1),ivec2(+1, +1)
+);
+
+const float weights[9] = float[](
+	+1.0, +1.0, +1.0,
+	+1.0, -8.0, +1.0,
+	+1.0, +1.0, +1.0
+);
 
 void main()
 {
@@ -37,15 +47,13 @@ void main()
 
 bool is_edge_entity(const in ivec2 screen_pos)
 {
-	const ivec2 offsets[4] = ivec2[](
-		ivec2(0, -1),
-		ivec2(0, +1),
-		ivec2(-1, 0),
-		ivec2(+1, 0)
-	);
 	const int entity_id = texelFetch(entity_texture, screen_pos, 0)[0];
-	for(int count = 0; count < 4; ++count)
+	for(int count = 0; count < offsets.length(); ++count)
 	{
+		if(count == 4)
+		{
+			continue;
+		}
 		const ivec2 neighbor_pos = screen_pos + offsets[count];
 		if(!is_in_texture(neighbor_pos))
 		{
@@ -61,37 +69,26 @@ bool is_edge_entity(const in ivec2 screen_pos)
 
 float strength_normal(const in ivec2 screen_pos)
 {
-	const ivec2 offsets[4] = ivec2[](
-		ivec2(0, -1),
-		ivec2(0, +1),
-		ivec2(-1, 0),
-		ivec2(+1, 0)
-	);
 	const vec3 center_normal = texelFetch(normal_texture, screen_pos, 0).xyz;
 	if(!is_valid_normal(center_normal))
 	{
 		return 0.0;
 	}
 	float strength = 0.0;
-	for(int count = 0; count < 4; ++count)
+	for(int count = 0; count < offsets.length(); ++count)
 	{
 		if(!is_in_texture(screen_pos + offsets[count]))
 		{
 			continue;
 		}
-		const vec3 other_normal = texelFetch(normal_texture, screen_pos + offsets[count], 0).xyz;
-		if(!is_valid_normal(other_normal))
+		const vec3 _normal = texelFetch(normal_texture, screen_pos + offsets[count], 0).xyz;
+		if(!is_valid_normal(_normal))
 		{
 			continue;
 		}
-		strength = max(strength, 1.0 - dot(center_normal, other_normal));
+		strength += (1.0 - dot(center_normal, _normal)) * weights[count];
 	}
 	return strength;
-}
-
-bool is_edge_normal(const in float total_diff)
-{
-	return (total_diff > 1.0 - cos(radians(30.0)));
 }
 
 bool is_valid_normal(const in vec3 normal)
@@ -101,33 +98,17 @@ bool is_valid_normal(const in vec3 normal)
 // calc slope of texel (-1.0 ~ +1.0)
 float slope_depth(const in ivec2 screen_pos)
 {
-	const ivec2 offset[4] = ivec2[](
-		ivec2(0,-1),
-		ivec2(-1,0),
-		ivec2(0,+1),
-		ivec2(+1,0)
-	);
-	const float center_depth = texelFetch(depth_texture, screen_pos, 0)[0];
 	float slope = 0.0;
-	for(int count = 0; count < 4; ++ count)
+	for(int count = 0; count < offsets.length(); ++ count)
 	{
-		const ivec2 offset_pos = screen_pos + offset[count];
-		if(!is_in_texture(offset_pos))
+		const ivec2 rel_pos = screen_pos + offsets[count];
+		if(!is_in_texture(rel_pos))
 		{
 			continue;
 		}
-		slope = max(slope, abs(texelFetch(depth_texture, offset_pos, 0)[0] - center_depth));
-	};
-	return slope;
-}
-
-bool is_edge_depth(const in float slope)
-{
-	if(abs(slope) > 0.005)
-	{
-		return true;
+		slope += texelFetch(depth_texture, rel_pos, 0)[0] * weights[count];
 	}
-	return false;
+	return slope;
 }
 
 bool is_in_texture(const in ivec2 pos)
