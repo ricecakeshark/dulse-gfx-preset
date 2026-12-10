@@ -39,7 +39,7 @@ void main()
 	{
 		return;
 	}
-	const int blur_samples = clamp(config.lines, 0, MAX_SAMPLE_PER_LINE);
+	const int blur_samples = clamp(config.samples, 0, MAX_SAMPLE_PER_LINE);
 	const int blur_lines = clamp(config.lines, 0, MAX_SAMPLING_LINE);
 	// read texture first
 	vec4 blur_color = texture(input_texture, screen_uv);
@@ -47,12 +47,14 @@ void main()
 	// calc blured color
 	for(int _line = 0; _line < blur_lines; ++_line)
 	{
-		float _radian = radians(config.angle) + radians(360) * _line / blur_lines;
-		vec2 blur_step = vec2(cos(_radian), sin(_radian)) * config.interval / image_size; 
+		const float _radian = radians(config.angle) + radians(360) * _line / blur_lines;
+		const vec2 blur_step = vec2(cos(_radian), sin(_radian)) * config.interval / image_size;
 		for(int i = 1; i <= blur_samples; ++i)
 		{
-			weight_sum += 1.0;
-			blur_color += texture(input_texture, screen_uv + blur_step * i);
+			const float blur_strength = 1.0 - (float(i) / float(blur_samples + 1));
+			weight_sum += blur_strength;
+			blur_color += texture(input_texture, screen_uv + blur_step * i)
+			 * blur_strength;
 		}
 	}
 	imageStore(render_image, screen_pos, blur_color / weight_sum);
