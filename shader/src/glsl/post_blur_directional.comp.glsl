@@ -27,6 +27,9 @@ layout(std430, set = 2, binding = 1) uniform View
 //vec3 reconstruct_world_pos(const in ivec2 pos, const in float depth);
 bool is_in_texture(const in ivec2 pos);
 
+#define MAX_SAMPLE_PER_LINE 8
+#define MAX_SAMPLING_LINE 8
+
 void main()
 {
 	const ivec2 image_size = imageSize(render_image);
@@ -36,14 +39,17 @@ void main()
 	{
 		return;
 	}
-	// read texture
+	const int blur_samples = clamp(config.lines, 0, MAX_SAMPLE_PER_LINE);
+	const int blur_lines = clamp(config.lines, 0, MAX_SAMPLING_LINE);
+	// read texture first
 	vec4 blur_color = texture(input_texture, screen_uv);
 	float weight_sum = 1.0;
-	for(int _line = 0; _line < config.lines; ++_line)
+	// calc blured color
+	for(int _line = 0; _line < blur_lines; ++_line)
 	{
-		float _radian = radians(config.angle) + radians(360) * _line / config.lines;
+		float _radian = radians(config.angle) + radians(360) * _line / blur_lines;
 		vec2 blur_step = vec2(cos(_radian), sin(_radian)) * config.interval / image_size; 
-		for(int i = 1; i <= config.samples; ++i)
+		for(int i = 1; i <= blur_samples; ++i)
 		{
 			weight_sum += 1.0;
 			blur_color += texture(input_texture, screen_uv + blur_step * i);
