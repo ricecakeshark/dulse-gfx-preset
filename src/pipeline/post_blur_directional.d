@@ -1,9 +1,9 @@
-module dulse_gfx_preset.pipeline.post_blur;
+module dulse_gfx_preset.pipeline.post_blur_directional;
 
 import dulse_sdl;
 import dulse_gfx;
 
-GraphicsContext create_pipeline_post_blur(
+GraphicsContext create_pipeline_blur_directional(
 	ref GraphicsContext graphics_context,
 	ref ComputePipeline post_blur_pipeline,
 )
@@ -11,7 +11,7 @@ GraphicsContext create_pipeline_post_blur(
 	graphics_context.create(post_blur_pipeline);
 	//GpuComputePipelineCreateInfo pipeline_create_info;
 	auto pipeline_create_info = ComputePipelineCreateInfo(
-		ShaderFile("post_blur.comp", GpuShaderFormat.spirv)
+		ShaderFile("post_blur_directional.comp", GpuShaderFormat.spirv)
 	);
 	with (pipeline_create_info)
 	{

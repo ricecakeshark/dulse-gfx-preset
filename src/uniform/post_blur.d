@@ -2,8 +2,10 @@ module dulse_gfx_preset.uniform.post_blur;
 
 import dulse;
 
-struct UniformPostBlur
+struct UniformBlurDirectional
 {
-	float blur_start;
-	float blur_end;
+	float angle;
+	float interval;
+	int samples = 2;
+	int lines = 1;
 }
