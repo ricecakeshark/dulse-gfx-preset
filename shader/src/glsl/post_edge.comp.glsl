@@ -5,7 +5,7 @@ layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
 // read
 layout(set = 0, binding = 0) uniform sampler2D edge_texture;
 // write
-layout(set = 1, binding = 0, rgba16f) uniform writeonly image2D render_image;
+layout(set = 1, binding = 0, rgba16f) uniform restrict writeonly image2D render_image;
 // UBO
 layout(std430, set = 2, binding = 0) uniform EdgeThreshold
 {

@@ -16,12 +16,6 @@ layout(location = 3) out ivec2 out_entity;
 // sampled texture
 layout(set = 2, binding = 0) uniform sampler2D user_texture;
 
-struct LightPoint
-{
-	vec3 pos;
-	vec3 color;
-	float intensity;
-};
 // View
 layout(std430, set = 3, binding = 0) uniform View
 {

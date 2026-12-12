@@ -7,7 +7,7 @@ layout(set = 0, binding = 0) uniform sampler2D depth_texture;
 layout(set = 0, binding = 1) uniform sampler2D albedo_texture;
 layout(set = 0, binding = 2) uniform sampler2D color_texture;
 
-layout(set = 1, binding = 0, rgba16f) uniform writeonly image2D output_image;
+layout(set = 1, binding = 0, rgba16f) uniform restrict writeonly image2D output_image;
 
 void main()
 {

@@ -2,7 +2,7 @@
 #extension GL_EXT_scalar_block_layout : enable
 
 layout(local_size_x = 8, local_size_y = 8, local_size_z = 1) in;
-
+// readable data
 layout(set = 0, binding = 0) uniform sampler2D depth_texture;
 layout(set = 0, binding = 1) uniform sampler2D albedo_texture;
 layout(set = 0, binding = 2) uniform sampler2D normal_texture;
@@ -14,15 +14,16 @@ struct LightPoint
 	vec4 color;
 	//float intensity;
 };
-layout(std430, set = 0, binding = 4) readonly buffer Light
+layout(std430, set = 0, binding = 4) restrict readonly buffer Light
 {
 	uint count;
 	LightPoint[] list;
 } light;
 // write texture
-layout(set = 1, binding = 0, rgba16f) uniform writeonly image2D color_texture;
+layout(set = 1, binding = 0, rgba16f) uniform restrict writeonly image2D color_texture;
 //layout(set = 1, binding = 1, rgba32f) uniform writeonly image2D specular_texture;
 
+// Uniform Buffer Object
 // Scene
 layout(std430, set = 2, binding = 0) uniform Scene
 {
@@ -57,7 +58,7 @@ void main()
 	const float specular_strength = material_info.x;
 	const float shininess = material_info.y;
 
-	// ambient light
+	// Ambient light
 	const vec3 ambient = scene.light_ambient.rgb * scene.light_ambient.a;
 
 	//const vec3 diffuse = light.list[0].color.xyz * light.list[0].intensity * diff;
@@ -71,18 +72,19 @@ void main()
 		const float dist_light = length(vec_light);
 		const float attenuation = calc_attenuation(dist_light);
 		
-		// diffuse light
+		// Diffuse reflection
+		// Lambert reflection
 		const float diff = max(dot(normal_world, dir_light), 0.0);
 		diffuse += light.list[count].color.xyz * light.list[count].color.a
 			 * diff * attenuation;
 
 		if(diff > 0.0)
 		{
-			// specular light
-			// 1. phong
+			// Specular reflection
+			// 1. Phong 
 			//const vec3 vec_reflect = reflect(-dir_light, normal_world);
 			//const float spec = pow(max(dot(vec_view, vec_reflect), 0.0), shininess);
-			// 2. blin-phong
+			// 2. Blin-Phong
 			const vec3 harf_vec = normalize(dir_light + vec_view);
 			const float spec = pow(clamp(dot(normal_world, harf_vec), 0.0, 1.0), shininess);
 			// sum of specular
