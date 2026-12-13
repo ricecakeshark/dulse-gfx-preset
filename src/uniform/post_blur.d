@@ -1,6 +1,6 @@
 module dulse_gfx_preset.uniform.post_blur;
 
-import dulse;
+import dulse_core;
 import std.math:abs;
 
 struct UniformBlurDirectional

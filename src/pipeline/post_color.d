@@ -1,7 +1,7 @@
 module dulse_gfx_preset.pipeline.post_color;
 
 import dulse_sdl;
-import dulse_gfx;
+import dulse_runtime;
 
 GraphicsContext create_pipeline_post_color(
 	ref GraphicsContext graphics_context,

@@ -1,6 +1,6 @@
 module dulse_gfx_preset.uniform.defer_texture;
 
-import dulse.math;
+import dulse_core.math;
 
 struct UniformView
 {

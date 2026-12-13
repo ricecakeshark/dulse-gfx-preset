@@ -11,15 +11,15 @@ layout(set = 1, binding = 0, rgba16f) uniform restrict writeonly image2D output_
 
 void main()
 {
-	ivec2 screen_pos = ivec2(gl_GlobalInvocationID.xy);
-	ivec2 image_size = imageSize(output_image);
+	const ivec2 screen_pos = ivec2(gl_GlobalInvocationID.xy);
+	const ivec2 image_size = imageSize(output_image);
 	if(screen_pos.x >= image_size.x || screen_pos.y >= image_size.y)
 	{
 		return;
 	}
 	//vec2 uv = vec2((vec2(screen_pos) + 0.5) / vec2(image_size));
 	// read texture
-	vec4 draw_color = texelFetch(color_texture, screen_pos, 0);
+	const vec4 draw_color = texelFetch(color_texture, screen_pos, 0);
 	// write
 	imageStore(output_image, screen_pos, draw_color);
 	return;

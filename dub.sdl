@@ -4,7 +4,7 @@ authors "RiceShark"
 copyright "Copyright © 2026, RiceShark"
 license "MPL-2.0"
 
-dependency "dulse-gfx" version="~>0.2"
+dependency "dulse-runtime" version="~>0.2"
 
 targetName "dulse_gfx_preset"
 targetPath "build"

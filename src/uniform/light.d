@@ -1,6 +1,6 @@
 module dulse_gfx_preset.uniform.light;
 
-import dulse.math;
+import dulse_core.math;
 
 struct UniformScene
 {

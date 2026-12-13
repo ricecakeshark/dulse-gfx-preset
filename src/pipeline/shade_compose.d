@@ -1,7 +1,7 @@
 module dulse_gfx_preset.pipeline.shade_compose;
 
 import dulse_sdl;
-import dulse_gfx;
+import dulse_runtime;
 
 GraphicsContext create_pipeline_compose(
 	ref GraphicsContext graphics_context,

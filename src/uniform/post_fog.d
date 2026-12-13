@@ -1,6 +1,6 @@
 module dulse_gfx_preset.uniform.post_fog;
 
-import dulse;
+import dulse_core;
 
 struct UniformPostFog
 {

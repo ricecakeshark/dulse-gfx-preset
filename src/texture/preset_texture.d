@@ -1,8 +1,8 @@
 module dulse_gfx_preset.texture.preset_texture;
 
-import dulse_gfx.graphics.desc;
-import dulse_gfx.graphics.graphics_context;
-import dulse_gfx.graphics.resource;
+import dulse_runtime.graphics.desc;
+import dulse_runtime.graphics.graphics_context;
+import dulse_runtime.graphics.resource;
 
 TexturePreset preset(ref GfxGraphicsContext gc,)
 {

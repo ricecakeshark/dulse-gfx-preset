@@ -2,7 +2,7 @@ module dulse_gfx_preset.pipeline.defer_texture_pipeline;
 
 import dulse_gfx_preset.texture;
 import dulse_sdl;
-import dulse_gfx;
+import dulse_runtime;
 
 GraphicsContext create_pipeline_defer_texture(
 	ref GraphicsContext graphics_context,

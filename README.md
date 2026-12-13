@@ -2,7 +2,7 @@
 
 ## Overview
 
-graphic resource preset of dulse.
+graphic resource preset of dulse_core.
 
 * Pipeline
 * Texture
