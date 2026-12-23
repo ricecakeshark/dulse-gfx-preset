@@ -11,7 +11,7 @@ GraphicsContext create_pipeline_pre_edge(
 	graphics_context.create(pre_edge_pipeline);
 	//GpuComputePipelineCreateInfo pipeline_create_info;
 	auto pipeline_create_info = ComputePipelineCreateInfo(
-		ShaderFile("pre_edge.comp", GpuShaderFormat.spirv)
+		graphics_context.shader_library.load("pre_edge.comp.spv"),
 	);
 	with (pipeline_create_info)
 	{

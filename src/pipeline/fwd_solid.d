@@ -13,11 +13,11 @@ GraphicsContext create_pipeline_fwd_solid(
 	GpuFragmentShader fragment_shader;
 	gc.create(solid_pipeline, vertex_shader, fragment_shader);
 	vertex_shader.create(
-		ShaderFile("fwd_solid.vert", gc.get_shader_format()),
+		gc.shader_library.load("fwd_solid.vert.spv"),
 		GpuShaderArguments(0, 2, 0, 0),
 	);
 	fragment_shader.create(
-		ShaderFile("fwd_solid.frag", gc.get_shader_format()),
+		gc.shader_library.load("fwd_solid.frag.spv"),
 		GpuShaderArguments(0, 2, 0, 0),
 	);
 	// Defer Pipeline

@@ -10,7 +10,7 @@ GraphicsContext create_pipeline_light(
 {
 	graphics_context.create(pipeline);
 	auto pipeline_create_info = ComputePipelineCreateInfo(
-		ShaderFile("defer_light.comp", GpuShaderFormat.spirv)
+		graphics_context.shader_library.load("defer_light.comp.spv"),
 	);
 	with (pipeline_create_info)
 	{

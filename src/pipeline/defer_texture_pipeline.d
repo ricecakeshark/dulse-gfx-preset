@@ -1,23 +1,27 @@
 module dulse_gfx_preset.pipeline.defer_texture_pipeline;
 
 import dulse_gfx_preset.texture;
+import dulse_core;
 import dulse_sdl;
 import dulse_runtime;
 
+import std.path : buildPath;
+
 GraphicsContext create_pipeline_defer_texture(
 	ref GraphicsContext graphics_context,
-	ref GraphicsPipeline defer_pipeline
+	ref GraphicsPipeline defer_pipeline,
 )
 {
 	GpuVertexShader vertex_shader;
 	GpuFragmentShader fragment_shader;
+
 	graphics_context.create(defer_pipeline, vertex_shader, fragment_shader);
 	vertex_shader.create(
-		ShaderFile("defer_texture.vert", graphics_context.get_shader_format()),
+		graphics_context.shader_library.load("defer_texture.vert.spv"),
 		GpuShaderArguments(0, 2, 0, 0),
 	);
 	fragment_shader.create(
-		ShaderFile("defer_texture.frag", graphics_context.get_shader_format()),
+		graphics_context.shader_library.load("defer_texture.frag.spv"),
 		GpuShaderArguments(1, 2, 0, 0),
 	);
 	// Defer Pipeline
@@ -28,8 +32,8 @@ GraphicsContext create_pipeline_defer_texture(
 	{
 		vertex_input_state = GpuVertexInputState(
 			[
-				vertex_buffer_description!(float[3], float[3], float[2])
-			],
+			vertex_buffer_description!(float[3], float[3], float[2])
+		],
 			vertex_attributes!(float[3], float[3], float[2])(0),
 		);
 		primitive_type = GpuPrimitiveType.triangle_list;

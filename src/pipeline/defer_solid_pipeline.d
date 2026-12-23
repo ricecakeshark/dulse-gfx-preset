@@ -13,11 +13,11 @@ GraphicsContext create_pipeline_defer_solid(
 	GpuFragmentShader fragment_shader;
 	graphics_context.create(defer_pipeline, vertex_shader, fragment_shader);
 	vertex_shader.create(
-		ShaderFile("defer_solid.vert", graphics_context.get_shader_format()),
+		graphics_context.shader_library.load("defer_solid.vert.spv"),
 		GpuShaderArguments(0, 3, 0, 0),
 	);
 	fragment_shader.create(
-		ShaderFile("defer_solid.frag", graphics_context.get_shader_format()),
+		graphics_context.shader_library.load("defer_solid.frag.spv"),
 		GpuShaderArguments(0, 4, 0, 0),
 	);
 	// Defer Pipeline

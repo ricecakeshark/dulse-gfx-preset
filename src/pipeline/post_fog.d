@@ -11,7 +11,7 @@ GraphicsContext create_pipeline_post_fog(
 	graphics_context.create(post_fog_pipeline);
 	//GpuComputePipelineCreateInfo pipeline_create_info;
 	auto pipeline_create_info = ComputePipelineCreateInfo(
-		ShaderFile("post_fog.comp", GpuShaderFormat.spirv)
+		graphics_context.shader_library.load("post_fog.comp.spv"),
 	);
 	with (pipeline_create_info)
 	{

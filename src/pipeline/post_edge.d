@@ -11,7 +11,7 @@ GraphicsContext create_pipeline_post_edge(
 	graphics_context.create(post_edge_pipeline);
 	//GpuComputePipelineCreateInfo pipeline_create_info;
 	auto pipeline_create_info = ComputePipelineCreateInfo(
-		ShaderFile("post_edge.comp", GpuShaderFormat.spirv)
+		graphics_context.shader_library.load("post_edge.comp.spv"),
 	);
 	with (pipeline_create_info)
 	{

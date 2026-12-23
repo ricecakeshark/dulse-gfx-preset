@@ -11,7 +11,7 @@ GraphicsContext create_pipeline_post_color(
 	graphics_context.create(post_color_pipeline);
 	//GpuComputePipelineCreateInfo pipeline_create_info;
 	auto pipeline_create_info = ComputePipelineCreateInfo(
-		ShaderFile("post_color.comp", GpuShaderFormat.spirv)
+		graphics_context.shader_library.load("post_color.comp.spv"),
 	);
 	with (pipeline_create_info)
 	{

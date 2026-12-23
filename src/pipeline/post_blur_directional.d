@@ -9,9 +9,8 @@ GraphicsContext create_pipeline_blur_directional(
 )
 {
 	graphics_context.create(post_blur_pipeline);
-	//GpuComputePipelineCreateInfo pipeline_create_info;
 	auto pipeline_create_info = ComputePipelineCreateInfo(
-		ShaderFile("post_blur_directional.comp", GpuShaderFormat.spirv)
+		graphics_context.shader_library.load("post_blur_directional.comp.spv"),
 	);
 	with (pipeline_create_info)
 	{

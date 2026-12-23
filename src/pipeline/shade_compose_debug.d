@@ -11,7 +11,7 @@ GfxGraphicsContext create_pipeline_compose_debug(
 	graphics_context.create(compose_pipeline);
 	//GpuComputePipelineCreateInfo pipeline_create_info;
 	auto pipeline_create_info = GpuComputePipelineCreateInfo(
-		ShaderFile("shade_compose.comp", GpuShaderFormat.spirv)
+		graphics_context.shader_library.load("shade_compose.comp.spv"),
 	);
 	with (pipeline_create_info)
 	{
